@@ -1,0 +1,6 @@
+/addons/sourcemod/plugins/*.smx
+/addons/sourcemod/scripting/include/left4dhooks*.inc
+/addons/sourcemod/gamedata/left4dhooks.*.txt
+/addons/sourcemod/data/left4dhooks.*.cfg
+/cfg/
+*.log
