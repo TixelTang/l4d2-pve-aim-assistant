@@ -2,7 +2,7 @@
 
 A SourceMod plugin for local Left 4 Dead 2 PvE campaigns. It includes infected and head-hitbox diagnostics and an opt-in aim assist that uses the player's walk key.
 
-Version 0.2.0 entity diagnostics ran on a Windows listen server. Version 0.3.0 compiles with SourcePawn 1.12 and awaits an in-game view-control test.
+The project builds with SourcePawn 1.12. See the [Windows listen-server test results](research/interface-validation.md) for the features exercised in game.
 
 ## Contents
 
@@ -18,7 +18,7 @@ Version 0.2.0 entity diagnostics ran on a Windows listen server. Version 0.3.0 c
 - Each player can run `sm_aimassist` to opt in or out. While opted in, holding the walk key (`+speed`, usually Shift) activates assistance.
 - `l4d2_aim_fov`, `l4d2_aim_distance`, and `l4d2_aim_speed` control the cone half-angle, maximum range, and angular correction rate.
 - `l4d2_aim_mode` selects the target order. `0` picks the target closest to the current view, `1` picks the nearest, and `2` prioritizes special infected.
-- `sm_l4d2aim_preview` reports a candidate from the current view for a server operator.
+- `sm_l4d2aim_preview` shows the target type, distance in Source units, confirmed head hit, and signed pitch and yaw error in degrees.
 - `sm_l4d2aim_scan` runs an immediate scan. The command is restricted to server operators.
 - `l4d2_aim_debug 1` enables periodic scans.
 - `l4d2_aim_scan_interval 2.0` controls the periodic scan interval.

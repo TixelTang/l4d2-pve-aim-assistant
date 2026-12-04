@@ -149,11 +149,8 @@ public Action OnPlayerRunCmd(int client, int &buttons, int &impulse, float veloc
         return Plugin_Continue;
     }
 
-    float direction[3], desired[3];
-    MakeVectorFromPoints(query.eye, point, direction);
-    GetVectorAngles(direction, desired);
-    float pitch = NormalizeAimAngle(desired[0] - angles[0]);
-    float yaw = NormalizeAimAngle(desired[1] - angles[1]);
+    float pitch, yaw;
+    GetAimDelta(query.eye, point, angles, pitch, yaw);
     float error = SquareRoot(pitch * pitch + yaw * yaw);
     if (error <= 0.15)
     {
@@ -208,6 +205,15 @@ bool UpdateAimTarget(AimQuery query, float point[3])
     }
     g_AimPoint[client] = point;
     return true;
+}
+
+void GetAimDelta(const float eye[3], const float point[3], const float angles[3], float &pitch, float &yaw)
+{
+    float direction[3], desired[3];
+    MakeVectorFromPoints(eye, point, direction);
+    GetVectorAngles(direction, desired);
+    pitch = NormalizeAimAngle(desired[0] - angles[0]);
+    yaw = NormalizeAimAngle(desired[1] - angles[1]);
 }
 
 float NormalizeAimAngle(float degrees)

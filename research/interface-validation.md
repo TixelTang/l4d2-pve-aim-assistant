@@ -20,8 +20,16 @@ The project was compiled with SourceMod `1.12.0-git7264` headers and compiler. M
 - 控制台确认 MetaMod:Source build 1231 通过 Valve Server Plugin 接口加载，Left4DHooks 1.175 的状态为 `running`。
 - 日志位于游戏目录的 `left4dead2/console.log` 与 `left4dead2/addons/sourcemod/logs/L20261204.log`。SourceMod 自带的 `nextmap.smx` 报告游戏不兼容，0.2.0 探针仍成功执行扫描。
 
+## Windows 监听服视角测试
+
+- 0.3.0 在 `c1m1_hotel` 加载成功。按住步行键后，客户端俯仰和偏航从约 `(2.00°, 4.00°)` 变为 `(8.38°, 5.00°)`。服务端记录了一次约 6° 的中间修正，符合 180°/秒的默认限速和此次测试的 tick 间隔。
+- 只写 `OnPlayerRunCmd` 的对照构建把服务端视角改为约 `(-2.86°, 0.48°)`，客户端 `getpos` 仍报告约 `(2.00°, 4.00°)`。Windows 监听服的视角同步保留了只更新角度的 `TeleportEntity` 调用。
+- 角度更新前后读取持枪玩家的 `m_flNextPrimaryAttack`、`m_flNextSecondaryAttack` 和 `m_flNextAttack`，三个测试值的差均为 `0.000` 秒。该检查覆盖测试用手枪和一次角度更新。
+- 0.3.1 在同一张地图通过脚本化输入复测。预览识别到约 149 个 Source 单位外的普通感染者，初始俯仰和偏航误差为 `(-3.98°, -7.75°)`。按住步行键后，客户端视角从约 `(2.00°, 4.00°)` 转到 `(-1.98°, -3.75°)`，预览误差收敛至显示精度内的 `(0.00°, 0.00°)`。
+- 只启用个人开关时视角保持原位。松开步行键并手动把视角移回初始角度后，视角保持在初始角度。单独按住步行键没有触发 `weapon_fire`，加上玩家开火输入后记录 1 次开火，手枪弹匣从 15 发减至 14 发。
+
 ## 验证范围
 
 - `OnPlayerRunCmdPost` 的实测范围是服务器收到真人输入。当前实验的头部结果是引擎命中组返回的表面点。
-- 当前游戏安装包含 `left4dead2.exe`，专用服需要单独的 SRCDS 安装。Windows 专用服、Linux 服务端和客户端视角控制仍待实测。
+- Windows 本地监听服的主机视角已实测。远程共同游戏的客户端、Windows 专用服和 Linux 服务端仍待实测。
 - Left4DHooks 已安装。0.2.0 探针的运行依赖为 SourceMod 和 SDKTools。

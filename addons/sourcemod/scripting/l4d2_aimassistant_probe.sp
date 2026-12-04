@@ -22,7 +22,7 @@ public Plugin myinfo =
     name = "L4D2 PvE Aim Assistant",
     author = "Tang / Codex",
     description = "Local cooperative aim assistance and infected diagnostics",
-    version = "0.3.0",
+    version = "0.3.1",
     url = ""
 };
 
@@ -41,7 +41,7 @@ public void OnPluginStart()
     RegAdminCmd("sm_l4d2aim_preview", CommandPreview, ADMFLAG_GENERIC, "Preview an aim target from the current view.");
     InitAimController();
     AutoExecConfig(true, "l4d2_aimassistant_probe");
-    LogMessage("Aim Assistant 0.3.0 loaded.");
+    LogMessage("Aim Assistant 0.3.1 loaded.");
 }
 
 public void OnConfigsExecuted()

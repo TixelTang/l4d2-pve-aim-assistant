@@ -28,7 +28,7 @@ public Action CommandPreview(int client, int args)
 
     AimQuery query;
     BuildAimQuery(query, observer, angles);
-    float point[3], direction[3], desired[3];
+    float point[3];
     int entity = SelectAimTarget(query, point);
     if (entity == 0)
     {
@@ -36,10 +36,16 @@ public Action CommandPreview(int client, int args)
         return Plugin_Handled;
     }
 
-    MakeVectorFromPoints(query.eye, point, direction);
-    GetVectorAngles(direction, desired);
-    ReplyToCommand(client, "[Aim] Preview entity=%d head=(%.1f %.1f %.1f) desired=(%.1f %.1f)",
-        entity, point[0], point[1], point[2], desired[0], desired[1]);
+    char type[32] = "common";
+    if (entity <= MaxClients)
+    {
+        GetSpecialType(entity, type, sizeof(type));
+    }
+
+    float pitch, yaw;
+    GetAimDelta(query.eye, point, angles, pitch, yaw);
+    ReplyToCommand(client, "[Aim] Preview entity=%d type=%s distance=%.1f head=(%.1f %.1f %.1f) delta=(%.2f %.2f) deg",
+        entity, type, GetVectorDistance(query.eye, point), point[0], point[1], point[2], pitch, yaw);
     return Plugin_Handled;
 }
 
