@@ -42,4 +42,6 @@ New-Item -ItemType Directory -Force 'addons/sourcemod/plugins' | Out-Null
 
 Copy the resulting `.smx` into `left4dead2/addons/sourcemod/plugins/` in the server installation.
 
+For a local listen server, launch through Steam with `-insecure -console +con_enable 1 +sv_lan 1`. Restart the game with these launch arguments if it shows the Valve server plugin warning. For a one-click local campaign, append `+map c1m1_hotel` and put the arguments after `-applaunch 550` in a separate Steam shortcut. The `-insecure` session cannot join VAC-secured servers.
+
 Start a local listen server or dedicated server, wait for the Director to spawn infected, then run `sm_l4d2aim_scan` from the server console or an operator client. A successful scan prints counts and one line per detected infected entity. After replacing an already-loaded `.smx`, restart the game process or run `sm plugins reload l4d2_aimassistant_probe` in the server console.
